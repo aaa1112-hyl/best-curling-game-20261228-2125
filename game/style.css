@@ -1,0 +1,66 @@
+/* Aurora House — Curling Clash: page shell and DOM controls.
+   The game itself is drawn on the canvas; these buttons exist so every
+   action is also reachable by keyboard focus and click. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #071426;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+#wrap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1280px;
+  height: 720px;
+  transform-origin: center center;
+}
+#game {
+  display: block;
+  width: 1280px;
+  height: 720px;
+  border-radius: 10px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+}
+#controls {
+  position: absolute;
+  right: 14px;
+  top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 138px;
+}
+button {
+  font: 700 15px system-ui, sans-serif;
+  color: #eaf6ff;
+  background: rgba(13, 42, 68, 0.92);
+  border: 2px solid rgba(125, 240, 223, 0.65);
+  border-radius: 10px;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: rgba(15, 90, 100, 0.95); }
+button:focus-visible {
+  outline: 3px solid #ffc53d;
+  outline-offset: 2px;
+}
+button:disabled { opacity: 0.45; cursor: default; }
+#btn-start { background: rgba(7, 119, 108, 0.95); }
+#btn-sweep {
+  position: absolute;
+  right: 16px;
+  bottom: 44px;
+  width: 196px;
+  padding: 16px 10px;
+  font-size: 17px;
+  font-weight: 900;
+  background: rgba(7, 119, 108, 0.88);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+#btn-sweep:active { background: rgba(15, 181, 163, 0.95); }
